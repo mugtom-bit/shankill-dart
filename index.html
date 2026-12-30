@@ -923,6 +923,7 @@
       'use strict';
 
       const API_URL = 'http://api.irishrail.ie/realtime/realtime.asmx/getStationDataByNameXML?StationDesc=Shankill';
+      const DEFAULT_ENDPOINT = '/api/dart';
       const STORAGE_KEY = 'shankill_dart_custom_endpoint';
       const POLL_INTERVAL_MS = 30000;
 
@@ -1161,7 +1162,7 @@
 
       function resolveEndpointUrl() {
         const custom = (localStorage.getItem(STORAGE_KEY) || '').trim();
-        if (!custom) return API_URL;
+        if (!custom) return DEFAULT_ENDPOINT;
         if (custom.includes('url=')) {
           return `${custom}${encodeURIComponent(API_URL)}`;
         }
